@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light & Sound Rental Services</title>
+  
+  <!-- Google Fonts: Inter[cite: 1] -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tabler Icons[cite: 1] -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    /* CSS Variables */
+    :root {
+      --font-sans: 'Inter', sans-serif;
+      --primary-color: #2563eb; /* Info blue from plan[cite: 1] */
+      --primary-hover: #1d4ed8;
+      --dark-bg: #111827;
+      --light-bg: #f9fafb;
+      --white: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+    }
+
+    /* Reset & Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); color: var(--text-main); line-height: 1.6; background: var(--light-bg); }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    
+    /* Reusable Components */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-title { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 3rem; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; font-size: 1rem; }
+    .btn-primary { background: var(--primary-color); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { border: 1px solid var(--border-color); background: var(--white); color: var(--text-main); }
+    .btn-outline:hover { background: var(--light-bg); border-color: var(--text-muted); }
+    .btn-whatsapp { background: #25D366; color: white; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+
+    /* Navigation */
+    nav { background: var(--white); border-bottom: 1px solid var(--border-color); position: fixed; width: 100%; top: 0; z-index: 1000; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .logo { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .logo i { color: var(--primary-color); font-size: 1.5rem; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary-color); }
+    .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero Section */
+    .hero { margin-top: 70px; background: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.9)), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1920&q=80') center/cover; color: var(--white); padding: 8rem 2rem; text-align: center; }
+    .hero h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+    .hero p { font-size: 1.2rem; color: #d1d5db; margin-bottom: 2.5rem; max-width: 600px; margin-inline: auto; }
+    .hero-btns { display: flex; justify-content: center; gap: 1rem; }
+
+    /* Services Section */
+    .services { padding: 5rem 0; background: var(--white); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .service-card { padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; transition: transform 0.2s, box-shadow 0.2s; background: var(--light-bg); }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .service-card i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem; }
+    .service-card h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+    .service-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* CCIF Section */
+    .ccif { padding: 5rem 0; background: var(--light-bg); }
+    .ccif-box { background: var(--white); border-left: 4px solid var(--primary-color); padding: 3rem; border-radius: 0 12px 12px 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .ccif-box h2 { margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+    .ccif-box p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem; }
+
+    /* About Us */
+    .about { padding: 5rem 0; background: var(--white); }
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .vm-card { padding: 2.5rem; background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border-color); }
+    .vm-label { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary-color); margin-bottom: 1rem; }
+    .vm-card p { font-size: 1.1rem; color: var(--text-muted); }
+
+    /* Contact & Booking */
+    .booking { padding: 5rem 0; background: var(--dark-bg); color: var(--white); }
+    .booking-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .booking-info h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .booking-info p { color: #9ca3af; margin-bottom: 2rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-item i { font-size: 1.5rem; color: var(--primary-color); }
+    
+    .booking-form { background: var(--white); padding: 2.5rem; border-radius: 12px; color: var(--text-main); }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+    .form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit; font-size: 1rem; }
+    .form-control:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    
+    /* Footer & Redirects */
+    footer { background: #030712; color: #9ca3af; padding: 3rem 0; text-align: center; }
+    .other-businesses { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .redirect-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: var(--white); transition: background 0.2s; }
+    .redirect-link:hover { background: rgba(255,255,255,0.2); }
+
+    /* Mobile Responsive[cite: 1] */
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 1rem 0; border-bottom: 1px solid var(--border-color); text-align: center; }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero-btns { flex-direction: column; }
+      .vm-grid, .booking-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="ti ti-speakerphone"></i>
+        AudioVis Pro
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#ccif">CCIF Setup</a>
+        <a href="#about">About</a>
+        <a href="#book">Book Now</a>
+      </div>
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="ti ti-menu-2"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="container">
+      <h1>Professional Light & Sound Solutions</h1>
+      <p>Empowering every event, from intimate gatherings to grand productions, with world-class audio-visual experiences.[cite: 1]</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn btn-primary">Get a Free Quote</a>
+        <a href="https://wa.me/1234567890" target="_blank" class="btn btn-whatsapp">
+          <i class="ti ti-brand-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Grid[cite: 1] -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="ti ti-volume"></i>
+          <h3>Sound System Rental</h3>
+          <p>Crystal clear audio setups scalable for small rooms to outdoor arenas.</p>
+        </div>
+        <div class="service-card">
+          <i class="ti ti-bulb"></i>
+          <h3>Lighting Systems</h3>
+          <p>Dynamic stage lighting, uplighting, and intelligent fixtures to set the mood.</p>
+        </div>
+        <div class="service-card">
+          <i class="ti ti-building-church"></i>
+          <h3>Church Setup</h3>
+          <p>Permanent installations and weekly setups tailored for houses of worship.</p>
+        </div>
+        <div class="service-card">
+          <i class="ti ti-device-tv"></i>
+          <h3>LED Wall Installation</h3>
+          <p>High-resolution video walls and stage displays for maximum visual impact.</p>
+        </div>
+        <div class="service-card">
+          <i class="ti ti-music"></i>
+          <h3>Band & DJ Services</h3>
+          <p>Backline equipment, mixing consoles, and DJ gear for live entertainment.</p>
+        </div>
+        <div class="service-card">
+          <i class="ti ti-rings-wedding"></i>
+          <h3>Weddings & Parties</h3>
+          <p>Elegant audio-visual integration designed specifically for your special day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CCIF Dedicated Section[cite: 1] -->
+  <section class="ccif" id="ccif">
+    <div class="container">
+      <div class="ccif-box">
+        <h2><i class="ti ti-building-church" style="color: var(--primary-color);"></i> Christian Church International Fellowship</h2>
+        <p>A dedicated, branded hub for CCIF. We provide custom projection system specs, setup processes, and installation timelines tailored for worship services. Enjoy ongoing support and specialized equipment designed to elevate the congregation's experience.[cite: 1]</p>
+        <a href="#book" class="btn btn-outline">Request Church Consultation <i class="ti ti-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us (Vision & Mission)[cite: 1] -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">Who We Are</h2>
+      <div class="vm-grid">
+        <div class="vm-card">
+          <div class="vm-label">Our Vision</div>
+          <p>To be the leading provider of professional light and sound solutions in the region — empowering every event, from intimate gatherings to grand productions, with world-class audio-visual experiences.[cite: 1]</p>
+        </div>
+        <div class="vm-card">
+          <div class="vm-label">Our Mission</div>
+          <p>To deliver reliable, high-quality rental and installation services with excellence and integrity — serving churches, schools, artists, and event organizers with tailored AV solutions that bring every occasion to life.[cite: 1]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking & Contact Form[cite: 1] -->
+  <section class="booking" id="book">
+    <div class="container booking-container">
+      <div class="booking-info">
+        <h2>Ready to elevate your event?</h2>
+        <p>Fill out the inquiry form with your event details, and our team will get back to you within 24 hours with a customized quote.</p>
+        
+        <div class="contact-item">
+          <i class="ti ti-phone"></i>
+          <div>
+            <strong>Phone</strong><br>
+            +1 (555) 123-4567
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="ti ti-mail"></i>
+          <div>
+            <strong>Email</strong><br>
+            booking@audiovispro.com
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="ti ti-map-pin"></i>
+          <div>
+            <strong>Location</strong><br>
+            123 Event Street, Production City
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form">
+        <form onsubmit="event.preventDefault(); alert('Inquiry submitted successfully! We will contact you soon.');">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Event Type</label>
+            <select class="form-control" required>
+              <option value="">Select Event Type...</option>
+              <option value="wedding">Wedding</option>
+              <option value="church">Church Event / Setup</option>
+              <option value="corporate">Corporate Event</option>
+              <option value="party">Private Party</option>
+              <option value="school">School Event</option>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label>Event Date</label>
+              <input type="date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Guest Count</label>
+              <input type="number" class="form-control" placeholder="e.g. 150">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Services Needed</label>
+            <textarea class="form-control" rows="3" placeholder="Tell us about what you need (e.g., PA system, uplighting, DJ...)" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with External Redirects[cite: 1] -->
+  <footer>
+    <div class="container">
+      <div class="other-businesses">
+        <a href="#" class="redirect-link">
+          <i class="ti ti-external-link"></i> Photography Studio Venture
+        </a>
+        <a href="#" class="redirect-link">
+          <i class="ti ti-external-link"></i> Event Planning Co.
+        </a>
+      </div>
+      <p>&copy; 2026 AudioVis Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script for Mobile Menu -->
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('active');
+    }
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
